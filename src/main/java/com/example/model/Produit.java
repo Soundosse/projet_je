@@ -1,3 +1,4 @@
+
 package com.example.model;
 
 import java.math.BigDecimal;
@@ -10,11 +11,12 @@ public class Produit {
     private BigDecimal prix;
     private int stock;
 
+    // Constructeur vide
     public Produit() {
     }
 
-    public Produit(Long id, String nom,
-                   String description,
+    // Constructeur complet
+    public Produit(Long id, String nom, String description,
                    BigDecimal prix, int stock) {
 
         this.id = id;
@@ -23,6 +25,8 @@ public class Produit {
         this.prix = prix;
         this.stock = stock;
     }
+
+    // Getters et Setters
 
     public Long getId() {
         return id;

@@ -1,3 +1,4 @@
+
 package com.example;
 
 import jakarta.servlet.ServletException;
@@ -17,12 +18,16 @@ public class DashboardServlet extends HttpServlet {
                          HttpServletResponse resp)
             throws ServletException, IOException {
 
+        // Récupérer la session existante
         HttpSession session = req.getSession(false);
 
+        // Récupérer le nom de l'utilisateur
         String user = (String) session.getAttribute("user");
 
+        // Envoyer le nom à la JSP
         req.setAttribute("user", user);
 
+        // Afficher le dashboard
         req.getRequestDispatcher(
                 "/WEB-INF/views/dashboard.jsp"
         ).forward(req, resp);

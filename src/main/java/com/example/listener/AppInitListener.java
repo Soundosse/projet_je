@@ -1,26 +1,34 @@
+
 package com.example.listener;
 
+import com.example.model.ProduitDAO;
+
+import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletContextEvent;
 import jakarta.servlet.ServletContextListener;
 import jakarta.servlet.annotation.WebListener;
 
-import ma.app.model.ProduitDAO;
-
 @WebListener
-public class AppInitListener
-        implements ServletContextListener {
+public class AppInitListener implements ServletContextListener {
 
     @Override
     public void contextInitialized(ServletContextEvent sce) {
 
+        // Récupérer le contexte de l'application
+        ServletContext context = sce.getServletContext();
+
+        // Créer une seule instance du DAO
         ProduitDAO dao = new ProduitDAO();
 
-        sce.getServletContext().setAttribute(
-                "produitDAO", dao
-        );
+        // Partager le DAO avec toute l'application
+        context.setAttribute("produitDAO", dao);
 
-        System.out.println("ProduitDAO initialisé !");
+        System.out.println("Application démarrée : DAO initialisé !");
+    }
+
+    @Override
+    public void contextDestroyed(ServletContextEvent sce) {
+
+        System.out.println("Application arrêtée !");
     }
 }
-
-

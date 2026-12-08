@@ -1,111 +1,133 @@
+
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <!DOCTYPE html>
-<html>
+<html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <title>Formulaire produit</title>
+
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/style.css">
 </head>
+
 <body>
 
-<h1>
+<div class="container">
 
-    <c:choose>
+    <!-- Titre dynamique -->
+    <h1>
 
-        <c:when test="${empty produit.id}">
-            Nouveau produit
-        </c:when>
+        <c:choose>
 
-        <c:otherwise>
-            Modifier le produit
-        </c:otherwise>
+            <c:when test="${empty produit.id}">
+                Nouveau produit
+            </c:when>
 
-    </c:choose>
+            <c:otherwise>
+                Modifier le produit
+            </c:otherwise>
 
-</h1>
+        </c:choose>
 
-<form method="post"
-      action="${pageContext.request.contextPath}/produits">
+    </h1>
 
-    <c:if test="${not empty produit.id}">
+    <form method="post"
+          action="${pageContext.request.contextPath}/produits">
 
-        <input type="hidden"
-               name="id"
-               value="${produit.id}">
+        <!-- ID caché seulement en modification -->
+        <c:if test="${not empty produit.id}">
 
-    </c:if>
+            <input type="hidden"
+                   name="id"
+                   value="${produit.id}">
 
-    <label>Nom :</label>
+        </c:if>
 
-    <input type="text"
-           name="nom"
-           value="<c:out value='${produit.nom}'/>"
-           maxlength="50">
+        <!-- NOM -->
+        <label>Nom du produit :</label>
 
-    <c:if test="${not empty erreurs.nom}">
-        <p style="color:red">
-            <c:out value="${erreurs.nom}"/>
-        </p>
-    </c:if>
+        <input type="text"
+               name="nom"
+               value="<c:out value='${produit.nom}'/>"
+               minlength="2"
+               maxlength="50"
+               required>
 
-    <br><br>
+        <c:if test="${not empty erreurs.nom}">
+            <p class="error">
+                <c:out value="${erreurs.nom}"/>
+            </p>
+        </c:if>
 
-    <label>Description :</label>
+        <!-- DESCRIPTION -->
+        <label>Description :</label>
 
-    <textarea name="description"
-              maxlength="255"><c:out value="${produit.description}"/></textarea>
+        <textarea name="description"
+                  maxlength="255"><c:out value="${produit.description}"/></textarea>
 
-    <c:if test="${not empty erreurs.description}">
-        <p style="color:red">
-            <c:out value="${erreurs.description}"/>
-        </p>
-    </c:if>
+        <c:if test="${not empty erreurs.description}">
+            <p class="error">
+                <c:out value="${erreurs.description}"/>
+            </p>
+        </c:if>
 
-    <br><br>
+        <!-- PRIX -->
+        <label>Prix :</label>
 
-    <label>Prix :</label>
+        <input type="number"
+               name="prix"
+               step="0.01"
+               min="0.01"
+               value="${produit.prix}"
+               required>
 
-    <input type="number"
-           name="prix"
-           step="0.01"
-           value="<c:out value='${produit.prix}'/>">
+        <c:if test="${not empty erreurs.prix}">
+            <p class="error">
+                <c:out value="${erreurs.prix}"/>
+            </p>
+        </c:if>
 
-    <c:if test="${not empty erreurs.prix}">
-        <p style="color:red">
-            <c:out value="${erreurs.prix}"/>
-        </p>
-    </c:if>
+        <!-- STOCK -->
+        <label>Stock :</label>
 
-    <br><br>
+        <input type="number"
+               name="stock"
+               min="0"
+               step="1"
+               value="${produit.stock}">
 
-    <label>Stock :</label>
+        <c:if test="${not empty erreurs.stock}">
+            <p class="error">
+                <c:out value="${erreurs.stock}"/>
+            </p>
+        </c:if>
 
-    <input type="number"
-           name="stock"
-           min="0"
-           step="1"
-           value="${produit.stock}">
+        <button type="submit">
 
-    <c:if test="${not empty erreurs.stock}">
-        <p style="color:red">
-            <c:out value="${erreurs.stock}"/>
-        </p>
-    </c:if>
+            <c:choose>
 
-    <br><br>
+                <c:when test="${empty produit.id}">
+                    Ajouter
+                </c:when>
 
-    <button type="submit">
-        Enregistrer
-    </button>
+                <c:otherwise>
+                    Enregistrer les modifications
+                </c:otherwise>
 
-</form>
+            </c:choose>
 
-<br>
+        </button>
 
-<a href="${pageContext.request.contextPath}/produits">
-    Annuler et retourner à la liste
-</a>
+    </form>
+
+    <a href="${pageContext.request.contextPath}/produits">
+        Retour à la liste
+    </a>
+
+</div>
 
 </body>
 </html>
