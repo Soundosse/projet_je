@@ -16,6 +16,7 @@ import java.io.IOException;
 @WebFilter(urlPatterns = {
         "/dashboard",
         "/produits",
+        "/ventes",
         "/produits/*"
 })
 public class AuthFilter implements Filter {

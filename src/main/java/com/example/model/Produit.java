@@ -5,20 +5,24 @@ import java.math.BigDecimal;
 
 public class Produit {
 
-    private Long id;
+    private long id;
     private String nom;
     private String description;
     private BigDecimal prix;
     private int stock;
 
-    // Constructeur vide
-    public Produit() {
+    public Produit(Long o, String laptop, String description, BigDecimal prix, int stock) {
     }
 
-    // Constructeur complet
-    public Produit(Long id, String nom, String description,
-                   BigDecimal prix, int stock) {
+    public Produit(String nom, String description, double prix, int stock) {
+        this.nom = nom;
+        this.description = description;
+        this.prix = BigDecimal.valueOf(prix);
+        this.stock = stock;
+    }
 
+    public Produit(long id, String nom, String description,
+                   BigDecimal prix, int stock) {
         this.id = id;
         this.nom = nom;
         this.description = description;
@@ -26,13 +30,11 @@ public class Produit {
         this.stock = stock;
     }
 
-    // Getters et Setters
-
-    public Long getId() {
+    public long getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(long id) {
         this.id = id;
     }
 

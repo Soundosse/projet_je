@@ -57,7 +57,7 @@ public class ProduitDAO {
     // Ajouter ou modifier un produit
     public void save(Produit p) {
 
-        if (p.getId() == null) {
+        if (p.getId() == 0) {
 
             Long id = sequence.incrementAndGet();
 

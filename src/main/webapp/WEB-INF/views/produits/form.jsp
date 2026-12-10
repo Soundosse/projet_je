@@ -1,133 +1,52 @@
 
-<%@ page contentType="text/html;charset=UTF-8" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <!DOCTYPE html>
-<html lang="fr">
-
+<html>
 <head>
     <meta charset="UTF-8">
     <title>Formulaire produit</title>
-
-    <link rel="stylesheet"
-          href="${pageContext.request.contextPath}/css/style.css">
 </head>
-
 <body>
 
-<div class="container">
+<h1>Produit</h1>
 
-    <!-- Titre dynamique -->
-    <h1>
+<form method="post"
+      action="${pageContext.request.contextPath}/produits">
 
-        <c:choose>
+    <input type="hidden" name="action" value="enregistrer">
 
-            <c:when test="${empty produit.id}">
-                Nouveau produit
-            </c:when>
+    <c:if test="${not empty produit}">
+        <input type="hidden" name="id" value="${produit.id}">
+    </c:if>
 
-            <c:otherwise>
-                Modifier le produit
-            </c:otherwise>
+    <label>Nom :</label>
+    <input type="text" name="nom"
+           value="<c:out value='${produit.nom}'/>" required>
+    <br><br>
 
-        </c:choose>
+    <label>Description :</label>
+    <input type="text" name="description"
+           value="<c:out value='${produit.description}'/>">
+    <br><br>
 
-    </h1>
+    <label>Prix :</label>
+    <input type="number" name="prix" step="0.01"
+           min="0.01" value="${produit.prix}" required>
+    <br><br>
 
-    <form method="post"
-          action="${pageContext.request.contextPath}/produits">
+    <label>Stock :</label>
+    <input type="number" name="stock" min="0"
+           value="${produit.stock}" required>
+    <br><br>
 
-        <!-- ID caché seulement en modification -->
-        <c:if test="${not empty produit.id}">
+    <button type="submit">Enregistrer</button>
+</form>
 
-            <input type="hidden"
-                   name="id"
-                   value="${produit.id}">
-
-        </c:if>
-
-        <!-- NOM -->
-        <label>Nom du produit :</label>
-
-        <input type="text"
-               name="nom"
-               value="<c:out value='${produit.nom}'/>"
-               minlength="2"
-               maxlength="50"
-               required>
-
-        <c:if test="${not empty erreurs.nom}">
-            <p class="error">
-                <c:out value="${erreurs.nom}"/>
-            </p>
-        </c:if>
-
-        <!-- DESCRIPTION -->
-        <label>Description :</label>
-
-        <textarea name="description"
-                  maxlength="255"><c:out value="${produit.description}"/></textarea>
-
-        <c:if test="${not empty erreurs.description}">
-            <p class="error">
-                <c:out value="${erreurs.description}"/>
-            </p>
-        </c:if>
-
-        <!-- PRIX -->
-        <label>Prix :</label>
-
-        <input type="number"
-               name="prix"
-               step="0.01"
-               min="0.01"
-               value="${produit.prix}"
-               required>
-
-        <c:if test="${not empty erreurs.prix}">
-            <p class="error">
-                <c:out value="${erreurs.prix}"/>
-            </p>
-        </c:if>
-
-        <!-- STOCK -->
-        <label>Stock :</label>
-
-        <input type="number"
-               name="stock"
-               min="0"
-               step="1"
-               value="${produit.stock}">
-
-        <c:if test="${not empty erreurs.stock}">
-            <p class="error">
-                <c:out value="${erreurs.stock}"/>
-            </p>
-        </c:if>
-
-        <button type="submit">
-
-            <c:choose>
-
-                <c:when test="${empty produit.id}">
-                    Ajouter
-                </c:when>
-
-                <c:otherwise>
-                    Enregistrer les modifications
-                </c:otherwise>
-
-            </c:choose>
-
-        </button>
-
-    </form>
-
-    <a href="${pageContext.request.contextPath}/produits">
-        Retour à la liste
-    </a>
-
-</div>
+<a href="${pageContext.request.contextPath}/produits">
+    Retour
+</a>
 
 </body>
 </html>
